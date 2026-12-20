@@ -1014,3 +1014,34 @@ document.querySelectorAll<HTMLButtonElement>(".hero-nav-btn").forEach((btn) => {
     }
   }
 })();
+
+// ── Certificate Fullscreen Lightbox ──
+(() => {
+  const lightbox = document.getElementById("cert-lightbox");
+  const lightboxImg = document.getElementById("cert-lightbox-img") as HTMLImageElement | null;
+  const closeBtn = document.querySelector<HTMLButtonElement>(".cert-lightbox-close");
+  if (!lightbox || !lightboxImg) return;
+
+  document.querySelectorAll<HTMLImageElement>(".cert-preview-img").forEach((img) => {
+    img.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.hidden = false;
+    });
+  });
+
+  const closeLightbox = () => {
+    lightbox.hidden = true;
+    lightboxImg.src = "";
+  };
+
+  closeBtn?.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
+  });
+})();

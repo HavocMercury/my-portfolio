@@ -154,20 +154,23 @@
                 </div>
               </div>
               <div class="card-tags">
-                <span class="card-tag">Featured</span>
+                <span class="card-tag">TypeScript</span>
+                <span class="card-tag">VS Code API</span>
                 <span class="card-tag">Open Source</span>
-                <span class="card-tag">GitHub</span>
               </div>
             </a>
 
-            <a href="https://github.com/HavocMercury?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-card">
+            <a href="https://github.com/HavocMercury/my-portfolio" target="_blank" rel="noopener noreferrer" class="project-card">
               <div>
                 <div class="card-meta-row">
                   <span class="card-index">02</span>
                   <span class="card-arrow">↗</span>
                 </div>
-                <h3 class="card-title">ASCII Portfolio Engine</h3>
+                <h3 class="card-title">my-portfolio</h3>
                 <p class="card-desc">Interactive canvas-driven portfolio with real-time ASCII particle flocks, cursor physics, and unified hue theming.</p>
+                <div class="project-mini-preview-wrap">
+                  <img src="/my-portfolio.jpg" alt="my-portfolio preview" class="project-mini-preview-img" loading="lazy" />
+                </div>
               </div>
               <div class="card-tags">
                 <span class="card-tag">TypeScript</span>
@@ -184,8 +187,13 @@
                 </div>
                 <h3 class="card-title">More on GitHub</h3>
                 <p class="card-desc">Explore my other repositories, experiments, and cybersecurity/web development builds.</p>
+                <div class="github-visual-preview" aria-hidden="true">
+                  <span class="gh-vis-dot"></span>
+                  <code>github.com/HavocMercury?tab=repositories</code>
+                </div>
               </div>
               <div class="card-tags">
+                <span class="card-tag">Python</span>
                 <span class="card-tag">Web Dev</span>
                 <span class="card-tag">Cybersecurity</span>
               </div>
@@ -240,6 +248,12 @@
           </div>
         </div>
       </section>
+    </div>
+
+    <!-- Certificate Fullscreen Lightbox -->
+    <div id="cert-lightbox" class="cert-lightbox" hidden aria-modal="true" role="dialog">
+      <button type="button" class="cert-lightbox-close" aria-label="Close certificate preview">✕</button>
+      <img id="cert-lightbox-img" src="" alt="Full certificate preview" />
     </div>
 
     <script type="module" src="/demo.ts"></script>
