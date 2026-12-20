@@ -1,0 +1,218 @@
+.hero-section {
+  position: relative;
+  min-height: 100svh;
+  padding-top: var(--hud-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--bg-void);
+  overflow: hidden;
+  border-bottom: 2px solid var(--white);
+}
+
+.hero-content {
+  position: relative;
+  z-index: var(--z-content);
+  max-width: var(--container-max);
+  width: 100%;
+  margin: auto;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 5vh, 3.5rem);
+}
+
+.hero-telemetry-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.hero-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--green);
+  background: rgba(5, 5, 5, 0.88);
+  color: var(--green);
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.hero-pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+}
+
+.hero-boot-stream {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  background: rgba(101, 21, 255, 0.16);
+  border: 1px solid var(--violet);
+  color: var(--cyan);
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+
+.hero-centerpiece {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(2rem, 5vw, 3.5rem) 0;
+}
+
+.hero-emblem-backdrop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(240px, 42vw, 460px);
+  opacity: 0.26;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hero-x-svg {
+  width: 100%;
+  height: auto;
+}
+
+.hero-role-eyebrow {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-tech);
+  font-size: clamp(0.75rem, 1.4vw, 0.92rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--cyan);
+  background: var(--bg-void);
+  padding: 0.25rem 0.6rem;
+  border-left: 4px solid var(--magenta);
+}
+
+.hero-title-wrap {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.hero-main-title {
+  font-size: clamp(3.6rem, 11vw, 8.8rem);
+  box-shadow:
+    8px 8px 0 var(--violet),
+    -4px -4px 0 var(--magenta);
+}
+
+.hero-handle-tag {
+  font-family: var(--font-tech);
+  font-size: clamp(1rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  color: var(--bg-void);
+  background: var(--green);
+  padding: 0.25rem 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.hero-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: end;
+}
+
+@media (min-width: 820px) {
+  .hero-bottom-grid {
+    grid-template-columns: 1.25fr 1fr;
+  }
+}
+
+.hero-intro {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.5vw, 1.12rem);
+  color: var(--white);
+  background: rgba(5, 5, 5, 0.85);
+  border-left: 3px solid var(--violet);
+  padding: 0.75rem 1rem;
+  max-width: 58ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  justify-content: flex-start;
+}
+
+@media (min-width: 820px) {
+  .hero-actions {
+    justify-content: flex-end;
+  }
+}
+
+.hero-enter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.65rem;
+  background: var(--violet);
+  color: var(--white);
+  border: 2px solid var(--white);
+  font-family: var(--font-tech);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.hero-enter-btn:hover {
+  background: var(--magenta);
+}
+
+.hero-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.95rem 1.35rem;
+  background: var(--bg-void);
+  color: var(--cyan);
+  border: 2px solid var(--cyan);
+  font-family: var(--font-tech);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.hero-secondary-btn:hover {
+  background: var(--cyan);
+  color: var(--bg-void);
+}
+
+.hero-ticker {
+  position: relative;
+  z-index: var(--z-content);
+  background: var(--blue);
+  color: var(--white);
+  border-top: 2px solid var(--white);
+  padding: 0.42rem 1rem;
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

@@ -1,0 +1,228 @@
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--bg-void);
+    color: var(--white);
+    font-family: var(--font-mono);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-void);
+    color: var(--white);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--magenta);
+    color: var(--white);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+  }
+}
+
+/* Skip Link for Keyboard Accessibility */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  background: var(--green);
+  color: var(--bg-void);
+  font-family: var(--font-tech);
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 8px 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+  border-left: 1px solid #1b1b24;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--violet);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--magenta);
+}
+
+/* Utility Layout */
+.section-shell {
+  position: relative;
+  z-index: var(--z-content);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(4.5rem, 8vw, 7.5rem) clamp(1.25rem, 4vw, 3rem);
+}
+
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  border-bottom: 2px solid var(--white);
+  padding-bottom: 0.75rem;
+}
+
+.section-index-tag {
+  font-family: var(--font-tech);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.section-title-condensed {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6.5vw, 5.4rem);
+  line-height: 0.92;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--white);
+  display: block;
+}
+
+/* Watch Dogs 2 / DedSec Solid White Bar Cutout Title */
+.stencil-bar-title {
+  display: inline-block;
+  background: var(--white);
+  color: var(--bg-void);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  padding: 0.08em 0.32em;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  position: relative;
+}
+
+/* Retro Win95/98 Terminal Window Chrome (from Ref Video 00:07) */
+.win95-window {
+  background: var(--bg-void);
+  border: 2px solid var(--white);
+  box-shadow:
+    4px 4px 0 var(--violet),
+    -2px -2px 0 var(--cyan);
+}
+
+.win95-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.75rem;
+  background: linear-gradient(90deg, var(--blue) 0%, var(--violet) 60%, var(--magenta) 100%);
+  border-bottom: 2px solid var(--white);
+  font-family: var(--font-tech);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.win95-controls {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.win95-btn {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #d0d0d8;
+  color: var(--bg-void);
+  border-top: 2px solid var(--white);
+  border-left: 2px solid var(--white);
+  border-right: 2px solid #444;
+  border-bottom: 2px solid #444;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+/* Jagged Torn-Tape Ribbon (from Ref Video 00:06) */
+.torn-ribbon {
+  display: inline-block;
+  background: var(--violet);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.3rem 1.2rem;
+  clip-path: polygon(
+    2% 0%,
+    98% 4%,
+    100% 35%,
+    97% 70%,
+    100% 100%,
+    3% 96%,
+    0% 62%,
+    3% 28%
+  );
+}
+
+/* Halftone & Scanline Utilities */
+.halftone-bg {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+.tech-label {
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}

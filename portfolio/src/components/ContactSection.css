@@ -1,0 +1,243 @@
+.contact-section {
+  position: relative;
+  background:
+    radial-gradient(circle at 85% 30%, rgba(101, 21, 255, 0.14), transparent 45%),
+    var(--bg-void);
+}
+
+.contact-ready-pill {
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 0.35rem 0.75rem;
+  border: 1.5px solid var(--green);
+  color: var(--green);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 960px) {
+  .contact-grid {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.contact-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.terminal-output {
+  padding: 1rem;
+  min-height: 195px;
+  max-height: 230px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  background: #06060a;
+  font-family: var(--font-tech);
+  font-size: 0.78rem;
+}
+
+.term-line.is-sys {
+  color: var(--green);
+  font-weight: 700;
+}
+.term-line.is-in {
+  color: var(--magenta);
+}
+.term-line.is-out {
+  color: var(--cyan);
+}
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border-top: 2px solid var(--white);
+  background: #0b0b12;
+}
+
+.term-icon {
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.term-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: var(--white);
+  font-family: var(--font-tech);
+  font-size: 0.8rem;
+}
+
+.term-input:focus {
+  outline: none;
+}
+
+.term-exec-btn {
+  padding: 0.32rem 0.75rem;
+  background: var(--violet);
+  color: var(--white);
+  border: 1px solid var(--white);
+  font-family: var(--font-tech);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.term-exec-btn:hover {
+  background: var(--magenta);
+}
+
+.channels-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+@media (min-width: 540px) {
+  .channels-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.channel-card {
+  padding: 0.85rem 1rem;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border-hard);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.channel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.channel-label {
+  font-family: var(--font-tech);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+}
+
+.channel-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.16rem 0.45rem;
+  background: transparent;
+  border: 1px solid var(--border-hard);
+  color: var(--gray-muted);
+  font-family: var(--font-tech);
+  font-size: 0.64rem;
+}
+
+.channel-copy-btn:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.channel-value {
+  font-family: var(--font-tech);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--white);
+  word-break: break-all;
+}
+
+.channel-value:hover {
+  color: var(--magenta);
+}
+
+.uplink-form-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-label {
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--green);
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  background: #08080e;
+  border: 1.5px solid var(--border-hard);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--cyan);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.tx-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.88rem 1.25rem;
+  background: var(--magenta);
+  color: var(--white);
+  border: 2px solid var(--white);
+  font-family: var(--font-tech);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.tx-submit-btn:hover {
+  background: var(--violet);
+}
+
+.tx-confirm {
+  margin: 0;
+  font-family: var(--font-tech);
+  font-size: 0.76rem;
+  color: var(--green);
+}

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Arya — Portfolio</title>
+    <script>
+      // Only Chromium can run an SVG filter inside backdrop-filter; everyone else gets frosted glass.
+      if (/Chrome\//.test(navigator.userAgent)) document.documentElement.classList.add("liquid");
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DotGothic16&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&family=Geist+Mono:wght@600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/page.css" />
+  </head>
+  <body>
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+
+    <!-- Displacement map for the liquid-glass refraction. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <filter id="liquid-glass" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.007 0.011" numOctaves="2" seed="11" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="2" result="map" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+
+    <!-- Cursor follower ring -->
+    <div class="cursor-ring" aria-hidden="true"></div>
+
+    <!-- Background audio element (FEELS) -->
+    <audio id="bg-audio" src="/Feels.wav" preload="auto"></audio>
+
+    <!-- Floating audio toggle button (Glass pill) -->
+    <button type="button" class="audio-toggle glass" id="audio-toggle" aria-label="Toggle Sound">
+      <span class="audio-icon-wrap" aria-hidden="true">
+        <!-- Sound on icon -->
+        <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <!-- Sound off / mute icon -->
+        <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </span>
+    </button>
+
+    <div class="page-container">
+      <!-- Section 1: Hero -->
+      <section class="section-hero">
+        <nav class="hero-nav" aria-label="Section navigation">
+          <button type="button" class="hero-nav-btn" data-target="#about">About Me</button>
+          <button type="button" class="hero-nav-btn" data-target="#projects">Projects</button>
+          <button type="button" class="hero-nav-btn" data-target="#certifications">Certifications</button>
+        </nav>
+        <canvas class="hands-canvas" aria-hidden="true"></canvas>
+        <main class="portfolio-hero">
+          <h1 class="portfolio-heading">Hey there! I am Arya.</h1>
+          <p class="portfolio-subheading">Building the web, exploring its edges, chasing light.</p>
+        </main>
+      </section>
+
+      <!-- Section 2: About Me -->
+      <section class="section-about" id="about">
+
+        <div class="about-content">
+          <div class="about-left">
+            <h2 class="about-heading">I like building things that feel different, nostalgic even to say the least.</h2>
+            <div class="about-story">
+              <p>Heya, I'm <span class="decrypt-word" data-text="Arya">Arya</span>, a computer science student fascinated by the way things work — from the code behind a beautifully crafted website to the systems and vulnerabilities hidden beneath it.</p>
+              <p>I'm continuously exploring the worlds of <span class="decrypt-word yellow-word" data-text="web development and cybersecurity">web development and cybersecurity</span>, constantly experimenting, breaking things (occasionally fixing them too), and learning something new along the way.</p>
+              <p>Away from the screen, you’ll probably find me <a href="https://pin.it/42Hr6nvRc" target="_blank" rel="noopener noreferrer" class="decrypt-word yellow-word" data-text="clicking pictures">clicking pictures</a> here and there, searching for interesting frames, <a href="https://open.spotify.com/user/31gtequepno7xtsrnxmbwwzx46xy?si=938d58da599246b1" target="_blank" rel="noopener noreferrer" class="decrypt-word yellow-word" data-text="listening to music">listening to music</a>, or discovering another reason to adore the beautiful bitterness of <span class="decrypt-word" data-text="coffee">coffee</span> (instant coffee for now, no funds hehe)</p>
+              <p>I like understanding things, questioning how they work, and creating things that leave an impression.</p>
+            </div>
+          </div>
+
+          <div class="about-right">
+            <div class="avatar-card">
+              <div class="avatar-caption">I AM LOOKING AT YOUR CURSOR!</div>
+              <canvas class="avatar-canvas" width="952" height="1024" aria-label="Pixel avatar with interactive eyes"></canvas>
+            </div>
+            <div class="social-links-bar" aria-label="Social profiles">
+              <!-- DEV.to -->
+              <a href="https://dev.to/mercury_himself" target="_blank" rel="noopener noreferrer" class="social-icon-btn text-dev" title="DEV Community" aria-label="DEV">DEV</a>
+              <!-- LeetCode -->
+              <a href="https://leetcode.com/u/mercury_codes/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LeetCode" aria-label="LeetCode">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 18l6-6-6-6" />
+                  <path d="M8 6l-6 6 6 6" />
+                  <path d="M12 4v16" transform="rotate(25 12 12)" />
+                </svg>
+              </a>
+              <!-- GitHub -->
+              <a href="https://github.com/HavocMercury" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="GitHub" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+              </a>
+              <!-- LinkedIn -->
+              <a href="https://www.linkedin.com/in/arya-roy-21294830a/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.6 1.6 0 1 0-.01-3.2 1.6 1.6 0 0 0 .01 3.2m1.4 9.74v-8.37H5.06v8.37h2.8z" />
+                </svg>
+              </a>
+              <!-- HackerRank -->
+              <a href="https://www.hackerrank.com/profile/aryaroy121951" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="HackerRank" aria-label="HackerRank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M7.5 8v8M11.5 8v8M7.5 12h4" stroke-width="2" stroke-linecap="round" />
+                  <rect x="14" y="8" width="2.8" height="8" fill="currentColor" stroke="none" rx="0.5" />
+                </svg>
+              </a>
+              <!-- Codeforces -->
+              <a href="https://codeforces.com/profile/HavocMercury" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Codeforces" aria-label="Codeforces">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="3" y="10" width="4.5" height="10" rx="1" />
+                  <rect x="9.75" y="4" width="4.5" height="16" rx="1" />
+                  <rect x="16.5" y="13" width="4.5" height="7" rx="1" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Projects -->
+      <section class="section-projects" id="projects">
+        <div class="section-inner">
+          <div class="section-header">
+            <span class="section-kicker">02 / Work</span>
+            <h2 class="section-title">Selected Projects</h2>
+            <p class="section-subtitle">Things I've built, broken, and shipped along the way.</p>
+          </div>
+
+          <div class="projects-grid bento-projects">
+            <a href="https://github.com/HavocMercury/star-it-bro" target="_blank" rel="noopener noreferrer" class="project-card project-featured">
+              <div>
+                <div class="card-meta-row">
+                  <span class="card-index">01 / FEATURED</span>
+                  <span class="card-arrow">↗</span>
+                </div>
+                <h3 class="card-title featured-title">star-it-bro</h3>
+                <p class="card-desc">My flagship project on GitHub — built to stand out, ship fast, and make an impression.</p>
+                <div class="terminal-preview">
+                  <span class="term-dot"></span>
+                  <code>$ git clone github.com/HavocMercury/star-it-bro</code>
+                </div>
+                <div class="featured-preview-wrap">
+                  <img src="/star-it-bro.jpg" alt="star-it-bro VS Code extension preview" class="featured-preview-img" loading="lazy" />
+                </div>
+              </div>
+              <div class="card-tags">
+                <span class="card-tag">Featured</span>
+                <span class="card-tag">Open Source</span>
+                <span class="card-tag">GitHub</span>
+              </div>
+            </a>
+
+            <a href="https://github.com/HavocMercury?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-card">
+              <div>
+                <div class="card-meta-row">
+                  <span class="card-index">02</span>
+                  <span class="card-arrow">↗</span>
+                </div>
+                <h3 class="card-title">ASCII Portfolio Engine</h3>
+                <p class="card-desc">Interactive canvas-driven portfolio with real-time ASCII particle flocks, cursor physics, and unified hue theming.</p>
+              </div>
+              <div class="card-tags">
+                <span class="card-tag">TypeScript</span>
+                <span class="card-tag">Canvas 2D</span>
+                <span class="card-tag">Vite</span>
+              </div>
+            </a>
+
+            <a href="https://github.com/HavocMercury?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-card">
+              <div>
+                <div class="card-meta-row">
+                  <span class="card-index">03</span>
+                  <span class="card-arrow">↗</span>
+                </div>
+                <h3 class="card-title">More on GitHub</h3>
+                <p class="card-desc">Explore my other repositories, experiments, and cybersecurity/web development builds.</p>
+              </div>
+              <div class="card-tags">
+                <span class="card-tag">Web Dev</span>
+                <span class="card-tag">Cybersecurity</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: My Certifications -->
+      <section class="section-certifications" id="certifications">
+        <div class="section-inner">
+          <div class="section-header">
+            <span class="section-kicker">03 / Credentials</span>
+            <h2 class="section-title">My Certifications</h2>
+            <p class="section-subtitle">Verified milestones in cybersecurity and software engineering.</p>
+          </div>
+
+          <div class="certs-grid">
+            <div class="cert-card">
+              <div>
+                <span class="cert-issuer">SRM University-AP · CSE</span>
+                <div class="card-top" style="margin-top: 6px;">
+                  <h3 class="card-title">Emerging Cybersecurity Technologies</h3>
+                </div>
+                <p class="card-desc">Participated in "Advancing Threat-Aware Detection for the Future", exploring modern threat detection and security architectures.</p>
+                <div class="cert-preview-wrap">
+                  <img src="/cert-cybersecurity.jpg" alt="Emerging Cybersecurity Technologies Certificate" class="cert-preview-img" loading="lazy" />
+                </div>
+              </div>
+              <div class="cert-meta">
+                <span>Certificate of Participation</span>
+                <span>Oct 28, 2026</span>
+              </div>
+            </div>
+
+            <div class="cert-card">
+              <div>
+                <span class="cert-issuer">SRM University-AP · Student Affairs</span>
+                <div class="card-top" style="margin-top: 6px;">
+                  <h3 class="card-title">SOCIOTHON 2026</h3>
+                </div>
+                <p class="card-desc">Collaborated in a two-day social innovation hackathon building tech-driven solutions for real-world community challenges.</p>
+                <div class="cert-preview-wrap">
+                  <img src="/cert-sociothon.jpg" alt="SOCIOTHON 2026 Certificate" class="cert-preview-img" loading="lazy" />
+                </div>
+              </div>
+              <div class="cert-meta">
+                <span>Certificate of Participation</span>
+                <span>Nov 12–13, 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/demo.ts"></script>
+  </body>
+</html>

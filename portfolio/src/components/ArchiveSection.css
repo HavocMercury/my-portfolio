@@ -1,0 +1,117 @@
+.archive-section {
+  position: relative;
+  border-bottom: 2px solid var(--border-hard);
+  background:
+    radial-gradient(circle at 18% 30%, rgba(181, 255, 0, 0.07), transparent 40%),
+    var(--bg-void);
+}
+
+.archive-timeline {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  position: relative;
+}
+
+@media (min-width: 860px) {
+  .archive-timeline {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .archive-packet.is-offset {
+    transform: translateY(1.5rem);
+  }
+}
+
+.archive-packet {
+  padding: 1.35rem 1.5rem;
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-hard);
+  border-left-width: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.archive-packet.accent-green {
+  border-left-color: var(--green);
+}
+.archive-packet.accent-magenta {
+  border-left-color: var(--magenta);
+}
+.archive-packet.accent-cyan {
+  border-left-color: var(--cyan);
+}
+.archive-packet.accent-violet {
+  border-left-color: var(--violet);
+}
+
+.packet-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: 1px dashed #2e2e3c;
+  padding-bottom: 0.5rem;
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+}
+
+.packet-code {
+  color: var(--cyan);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.packet-type {
+  padding: 0.14rem 0.5rem;
+  background: var(--white);
+  color: var(--bg-void);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.packet-time {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.packet-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  letter-spacing: 0.03em;
+  color: var(--white);
+  line-height: 1.1;
+}
+
+.packet-org {
+  font-family: var(--font-tech);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--magenta);
+}
+
+.packet-summary {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #dcdce6;
+  line-height: 1.6;
+}
+
+.packet-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.packet-tag {
+  font-family: var(--font-tech);
+  font-size: 0.7rem;
+  color: var(--green);
+  border: 1px solid #2e2e3c;
+  padding: 0.18rem 0.5rem;
+}

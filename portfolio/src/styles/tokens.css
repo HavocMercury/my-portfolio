@@ -1,0 +1,32 @@
+:root {
+  /* Core Palette — High-Contrast Cyberpunk */
+  --bg-void: #050505;
+  --bg-elevated: #0b0b10;
+  --bg-surface: #111118;
+
+  --violet: #6515ff;
+  --blue: #172cff;
+  --magenta: #ff00a8;
+  --cyan: #00e5ff;
+  --green: #b5ff00;
+  --white: #ffffff;
+  --gray-muted: #b6b6c6;
+  --border-hard: #2c2c38;
+
+  /* Typography */
+  --font-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  --font-mono: 'Space Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-tech: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Layout */
+  --hud-height: 44px;
+  --container-max: 1360px;
+
+  /* Z-index layers */
+  --z-canvas: 1;
+  --z-content: 10;
+  --z-fx-overlay: 40;
+  --z-hud: 60;
+  --z-modal: 80;
+  --z-cursor: 100;
+}
