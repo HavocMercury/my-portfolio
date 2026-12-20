@@ -1392,16 +1392,22 @@ a.decrypt-word.glow-hover {
   font-weight: 600;
 }
 
-/* Smooth enter/exit transitions on section text/headers only, keeping glass cards' backdrop-filter always active */
+/* Smooth enter/exit transitions on section headers & card contents (keeps glass cards' backdrop-filter always active) */
 .section-projects .section-header,
-.section-certifications .section-header {
+.section-certifications .section-header,
+.section-projects .project-card > *,
+.section-certifications .cert-card > * {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(22px);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .section-projects.is-visible .section-header,
-.section-certifications.is-visible .section-header {
+.section-certifications.is-visible .section-header,
+.section-projects.is-visible .project-card > *,
+.section-certifications.is-visible .cert-card > * {
   opacity: 1;
   transform: none;
 }
@@ -1510,24 +1516,45 @@ a.decrypt-word.glow-hover {
 }
 
 /* Mini project previews & certificate lightbox */
+.project-card > div:first-child {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 .project-mini-preview-wrap {
   margin-top: 14px;
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(0, 0, 0, 0.4);
+  flex: 1;
+  min-height: 180px;
 }
 
 .project-mini-preview-img {
   display: block;
   width: 100%;
-  max-height: 110px;
+  height: 100%;
   object-fit: cover;
+  object-position: center 54%;
+  transform: scale(1.65);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .project-card:hover .project-mini-preview-img {
-  transform: scale(1.03);
+  transform: scale(1.72);
+}
+
+.project-mini-preview-img.skull-preview-img {
+  object-fit: contain;
+  background: #000000;
+  object-position: center;
+  transform: scale(1.0);
+}
+
+.project-card:hover .project-mini-preview-img.skull-preview-img {
+  transform: scale(1.04);
 }
 
 .github-visual-preview {
