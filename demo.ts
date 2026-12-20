@@ -113,8 +113,8 @@ engine.set("speed", 1.9);
 engine.set("size", 1.15);
 engine.set("depth", 0.29);
 engine.set("shimmer", 0.35);
-engine.set("trail", 2.5);
-engine.set("trailFade", 0.55);
+engine.set("trail", 1.8);
+engine.set("trailFade", 0.58);
 
 // ── Cursor follower ring with inertial lag and directional offset ──
 const ring = document.querySelector<HTMLElement>(".cursor-ring");
@@ -289,10 +289,17 @@ window.scrollTo(0, 0);
 const heroSection = document.querySelector<HTMLElement>(".section-hero");
 const aboutSection = document.querySelector<HTMLElement>("#about");
 const projectsSection = document.querySelector<HTMLElement>("#projects");
+const stackSection = document.querySelector<HTMLElement>("#stack");
 const certsSection = document.querySelector<HTMLElement>("#certifications");
-const sections = [heroSection, aboutSection, projectsSection, certsSection].filter(
-  (s): s is HTMLElement => Boolean(s)
-);
+const contactSection = document.querySelector<HTMLElement>("#contact");
+const sections = [
+  heroSection,
+  aboutSection,
+  projectsSection,
+  stackSection,
+  certsSection,
+  contactSection,
+].filter((s): s is HTMLElement => Boolean(s));
 
 if (sections.length > 1 && aboutSection) {
   let isNavigating = false;
