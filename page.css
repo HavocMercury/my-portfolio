@@ -1222,22 +1222,30 @@ a.decrypt-word.glow-hover {
   border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-/* ── Bento Projects & Editorial Certifications Layout ── */
+/* ── Equal-Sized Projects Grid ── */
 .bento-projects {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  grid-template-rows: auto auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+  align-items: stretch;
 }
 
 .project-featured {
-  grid-row: span 2;
-  padding: 32px;
+  grid-row: auto;
+  padding: 26px;
 }
 
 .featured-title {
-  font-size: 26px;
-  margin-bottom: 10px;
+  font-size: 19px;
+  margin-bottom: 0;
+}
+
+.featured-preview-img {
+  max-height: 130px;
+}
+
+.project-mini-preview-img {
+  max-height: 130px;
 }
 
 .card-meta-row {
@@ -1452,6 +1460,11 @@ a.decrypt-word.glow-hover {
 
 /* Mobile responsiveness: allow stacked sections to grow naturally without clipping */
 @media (max-width: 860px) {
+  .bento-projects,
+  .certs-grid {
+    grid-template-columns: 1fr;
+  }
+
   .hero-nav {
     left: 50%;
     transform: translateX(-50%);
@@ -1465,13 +1478,20 @@ a.decrypt-word.glow-hover {
     height: auto;
     max-height: none;
     overflow: visible;
-    padding: 56px 16px 88px;
+    padding: 64px 16px 88px;
+    justify-content: center;
   }
 
   .about-content {
     flex-direction: column;
+    align-items: center;
+    text-align: center;
     gap: 32px;
     padding: 0;
+  }
+
+  .section-header {
+    text-align: center;
   }
 
   .avatar-card {
