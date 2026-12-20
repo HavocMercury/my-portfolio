@@ -780,7 +780,8 @@ if (handsCanvas) {
       const rect = handsCanvas.getBoundingClientRect();
       HW = rect.width;
       HH = rect.height;
-      hDpr = window.devicePixelRatio || 1;
+      // Cap DPR at 1.5 to prevent 4x-9x GPU fill-rate overhead on high-DPI mobile screens
+      hDpr = Math.min(window.devicePixelRatio || 1, 1.5);
       handsCanvas.width = Math.round(HW * hDpr);
       handsCanvas.height = Math.round(HH * hDpr);
     };
@@ -813,9 +814,22 @@ if (handsCanvas) {
     const entryStart = performance.now();
     const ENTRY_DURATION = 2300; // ms slide-in
 
+    const isLowPower = (navigator.hardwareConcurrency || 4) <= 4 || window.innerWidth < 768;
+    const dotStep = isLowPower ? 2 : 1;
+    let heroInView = true;
+    if (heroSection) {
+      const heroIo = new IntersectionObserver(
+        (entries) => {
+          heroInView = entries[0]?.isIntersecting ?? true;
+        },
+        { threshold: 0.05 }
+      );
+      heroIo.observe(heroSection);
+    }
+
     const renderHands = (now: number) => {
-      // Skip drawing hero hands when scrolled past the hero section for 60fps smoothness
-      if ((window.scrollY || window.pageYOffset) > window.innerHeight * 0.95) {
+      // Pause rendering when tab is hidden or hero is scrolled out of view
+      if (document.hidden || !heroInView) {
         requestAnimationFrame(renderHands);
         return;
       }
@@ -855,7 +869,7 @@ if (handsCanvas) {
           originY: number,
           isLeft: boolean
         ) => {
-          for (let i = 0; i < points.length; i++) {
+          for (let i = 0; i < points.length; i += dotStep) {
             // Deterministic frequency/crowd filter
             if (density < 0.99 && ((i * 2654435761) % 100) / 100 > density) {
               continue;
@@ -945,6 +959,29 @@ document.querySelectorAll<HTMLButtonElement>(".hero-nav-btn").forEach((btn) => {
   let idleTimer: number | null = null;
   let trailAlpha = 0;
 
+  let trailRafId: number | null = null;
+
+  const tickTrail = () => {
+    if (!active || trailAlpha === 0 || document.hidden) {
+      for (const d of dots) d.el.style.opacity = "0";
+      trailRafId = null;
+      return;
+    }
+    let prevX = targetX;
+    let prevY = targetY;
+    for (let i = 0; i < dots.length; i++) {
+      const d = dots[i];
+      const ease = 0.38 - i * 0.025;
+      d.x += (prevX - d.x) * ease;
+      d.y += (prevY - d.y) * ease;
+      d.el.style.transform = `translate3d(${d.x}px, ${d.y}px, 0) translate(-50%, -50%)`;
+      d.el.style.opacity = String(Math.max(0.12, 0.75 - i * 0.075));
+      prevX = d.x;
+      prevY = d.y;
+    }
+    trailRafId = requestAnimationFrame(tickTrail);
+  };
+
   window.addEventListener(
     "pointermove",
     (e) => {
@@ -962,6 +999,9 @@ document.querySelectorAll<HTMLButtonElement>(".hero-nav-btn").forEach((btn) => {
           d.y = targetY;
         }
       }
+      if (trailRafId === null) {
+        trailRafId = requestAnimationFrame(tickTrail);
+      }
     },
     { passive: true }
   );
@@ -975,25 +1015,6 @@ document.querySelectorAll<HTMLButtonElement>(".hero-nav-btn").forEach((btn) => {
     },
     { passive: true }
   );
-
-  const tickTrail = () => {
-    if (active) {
-      let prevX = targetX;
-      let prevY = targetY;
-      for (let i = 0; i < dots.length; i++) {
-        const d = dots[i];
-        const ease = 0.38 - i * 0.025;
-        d.x += (prevX - d.x) * ease;
-        d.y += (prevY - d.y) * ease;
-        d.el.style.transform = `translate3d(${d.x}px, ${d.y}px, 0) translate(-50%, -50%)`;
-        d.el.style.opacity = trailAlpha === 0 ? "0" : String(Math.max(0.12, 0.75 - i * 0.075));
-        prevX = d.x;
-        prevY = d.y;
-      }
-    }
-    requestAnimationFrame(tickTrail);
-  };
-  requestAnimationFrame(tickTrail);
 })();
 
 // ── Enter/Exit Transitions for Projects & Certifications ──
