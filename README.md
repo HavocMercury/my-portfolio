@@ -1,75 +1,67 @@
-# ascii animals
+# madebyarya — Personal Portfolio
 
-Animals drawn as ASCII on a canvas, crossing the screen along one course. Zero dependencies.
+<p align="center">
+  A little corner of the internet built to showcase my work, experiments, and journey as a developer.
+</p>
 
-Pick one from the row of animals in the top bar. Dark mode only, and each animal has its own colour:
+<p align="center">
+  <a href="https://madebyarya.vercel.app/">Live Website</a> ·
+  <a href="https://github.com/HavocMercury">GitHub</a>
+</p>
 
-| Animal | How it moves |
-|---|---|
-| Butterfly | blue morphos on migration: flutter, zigzag, glide with wings flat |
-| Koi | lazy S-curves on bendy spines; kohaku, sanke, showa, ogon and chagoi; tap to drop food and koi close by swim over to eat |
-| Jellyfish | bioluminescent magenta: each pulse lights the bell up, then the glow eases out; frilly twisting arms, marine snow (made for dark mode) |
-| Dragonfly | emerald hawkers: hover, dart, cruise along for a while; white eyes with black pupils on the nearer ones, a striped green thorax, a dark body banded emerald, clear veined wings with a sweeping glint (made for dark mode) |
-| Frog | spotted leopard frogs that sit, breathe and blink, then leap in an arc (bigger at the top), with a splash on landing |
-| Crane | red-crowned, after the paintings: each flies its own way along the course, flapping at its own pace and gliding now and then (Folding flap in Tweaks for a slow downstroke and a quick, wrist-folding upstroke); broad white wings with splayed fingers and black secondaries, a red crown, dark eyes on the nearer ones |
-| Crab | scuttle sideways in bursts, legs stepping, footprints in the sand; tap and they bolt away, claws up |
+---
 
-Everywhere:
+## ✦ About
 
-- smaller ones are farther away: they move slower and fade into the background
-- whoever leaves downstream comes back in upstream
-- **click** to startle the ones nearby (each animal reacts its own way)
-- the last animal picked is remembered between visits
-- a liquid-glass chat input in the middle, a concept redesign after Dia's AI input (not affiliated with Dia):
-  Dia's dome (`public/dia-logo.png`, cut out of a screenshot) and a greeting by the time of day
-  ("Still up, Stephen?" after 10pm) above it, then "Ask anything...",
-  "Add tabs or files", voice and send (UI only: Enter fires a `chat:submit` event on the form with `{ text }`); the refraction
-  uses an SVG filter in Chromium and falls back to frosted glass elsewhere
-- a **Tweaks** panel (top right): shared Movement and Look sliders plus each animal's own,
-  saved per animal; double-click a label to reset it, **Copy** exports what you changed as JSON
+**madebyarya** is my personal developer portfolio — a space where I bring together the projects I've built, technologies I'm exploring, and things I've learned along the way.
 
-```sh
-npm install && npm run dev
+Rather than keeping things conventional, I wanted the website to reflect my personality through expressive visuals, distinctive typography, vibrant colours, and interactive elements.
+
+## ✦ What's inside
+
+- **About Me** — A little introduction and my development journey.
+- **Projects** — Selected projects, experiments, and things I've built.
+- **Tech Stack** — Technologies and tools I work with.
+- **Certifications** — Workshops, achievements, and certifications.
+- **Contact** — Ways to connect and collaborate.
+
+## ✦ Design philosophy
+
+- Vibrant visual identity with a distinctive colour palette.
+- Typography-driven layouts.
+- Interactive visual elements and animations.
+- Responsive layouts for desktop and mobile.
+- A balance between visual experimentation and usability.
+
+## ✦ Tech Stack
+
+<!-- Update this section to match the actual technologies in the project. -->
+
+Add your actual frontend framework, styling tools, programming languages, and deployment platform here.
+
+## ✦ Run Locally
+
+```bash
+git clone https://github.com/HavocMercury/my-portfolio.git
+cd my-portfolio
+npm install
+npm run dev
 ```
 
-`?animal=koi` picks an animal, `?count=60` pins how many.
+## ✦ Acknowledgements
 
-```ts
-import { AnimalEngine } from "./src";
+Some visual/background implementation in this portfolio is adapted from an existing open-source project.
 
-const engine = new AnimalEngine(canvas, { animal: "jellyfish", theme: "dark", tuning: { speed: 1.4 } });
-engine.setAnimal("cranes");
-engine.set("density", 2);
-```
+Original creator and repository: **[ADD ORIGINAL SOURCE HERE]**
 
-## How it's put together
+See the original project's licence and attribution requirements for details.
 
-- `src/flock.ts`: the world every animal shares (population, depth, the course, re-entry,
-  startle, steering helpers) and the shared knobs
-- `src/renderer.ts`: the ASCII renderer and the `Pen` animals draw with (supersampled
-  silhouettes, line glyphs, dots, the trail)
-- `src/animals/*.ts`: one file per animal: its behaviour, shape, paint and its own knobs
-- `src/engine.ts`: the loop, resizing, input and switching animals
+## ✦ Deployment
 
-## Publishing to Pocket Studio
+Hosted on [Vercel](https://vercel.com/).
 
-It's live at [pocketstudio.design/ascii-animals-app](https://pocketstudio.design/ascii-animals-app/index.html),
-as a static build inside the studio site ([Sumin-Studio/Studio-site](https://github.com/Sumin-Studio/Studio-site)),
-next to the butterflies app. To update it, build with the site's path as the base, straight into
-the site's `public/` (here with Studio-site checked out next to this repo):
+---
 
-```sh
-npx vite build --base=/ascii-animals-app/ --outDir ../Studio-site/public/ascii-animals-app --emptyOutDir
-cp LICENSE ../Studio-site/public/ascii-animals-app/
-```
-
-Then commit that in Studio-site and open a PR. Its Pocket Labs card (image, description, the
-"Try it out" link) is the `ascii-animals` entry in `components/pocket-labs-data.ts`, with its
-images in `public/labs/ascii-animals*`. If a squash merge's production build is blocked because
-Vercel doesn't recognise the commit's email, push an empty "Trigger production deploy" commit
-to `main` from an email on the Vercel team.
-
-The app keeps its settings in localStorage under `ascii-animals:` keys, so it doesn't pick up
-the butterflies app's on the same domain.
-
-Built on the engine and renderer from [ascii-sharks](https://github.com/stackedlol/ascii-sharks). MIT
+<p align="center">
+  Designed, developed, and continuously improved by <a href="https://github.com/HavocMercury">Arya</a>.
+</p>
