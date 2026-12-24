@@ -1466,26 +1466,53 @@ a.decrypt-word.glow-hover {
 
 /* Mobile responsiveness: allow stacked sections to grow naturally without clipping */
 @media (max-width: 860px) {
+  html,
+  body {
+    scroll-snap-type: none !important;
+    scroll-behavior: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .hands-canvas,
+  .hero-nav,
+  .cursor-ring,
+  .cursor-trail-dot {
+    display: none !important;
+  }
+
+  .section-hero,
+  .section-about,
+  .section-projects,
+  .section-stack,
+  .section-certifications,
+  .section-contact {
+    scroll-snap-align: none !important;
+    scroll-snap-stop: normal !important;
+  }
+
   .bento-projects,
   .certs-grid {
     grid-template-columns: 1fr;
   }
 
-  .hero-nav {
-    left: 50%;
-    transform: translateX(-50%);
-    top: 18px;
-    width: max-content;
-  }
-
   .section-about,
   .section-projects,
-  .section-certifications {
+  .section-stack,
+  .section-certifications,
+  .section-contact {
     height: auto;
+    min-height: 0;
     max-height: none;
     overflow: visible;
-    padding: 64px 16px 88px;
+    padding: 56px 16px;
     justify-content: center;
+  }
+
+  .project-card,
+  .cert-card {
+    padding: 20px;
+    backdrop-filter: blur(10px) saturate(150%);
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
   }
 
   .about-content {

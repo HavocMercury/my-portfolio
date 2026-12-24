@@ -301,7 +301,9 @@ const sections = [
   contactSection,
 ].filter((s): s is HTMLElement => Boolean(s));
 
-if (sections.length > 1 && aboutSection) {
+const isMobileViewport = () => window.innerWidth <= 860 || window.matchMedia("(pointer: coarse)").matches;
+
+if (sections.length > 1 && aboutSection && !isMobileViewport()) {
   let isNavigating = false;
   let currentIndex = 0;
 
@@ -769,7 +771,7 @@ mountTweakPanel(handsEngine, HANDS_DEFAULTS, handsControls, {
 });
 
 const handsCanvas = document.querySelector<HTMLCanvasElement>(".hands-canvas");
-if (handsCanvas) {
+if (handsCanvas && !isMobileViewport()) {
   const hCtx = handsCanvas.getContext("2d");
   if (hCtx) {
     let HW = 0;
@@ -937,8 +939,9 @@ document.querySelectorAll<HTMLButtonElement>(".hero-nav-btn").forEach((btn) => {
   });
 });
 
-// ── Multi-Dot Cursor Trail (9 staggered dots following cursor) ──
+// ── Multi-Dot Cursor Trail (9 staggered dots following cursor, desktop only) ──
 (() => {
+  if (isMobileViewport()) return;
   const DOT_COUNT = 9;
   const dots: { el: HTMLDivElement; x: number; y: number }[] = [];
   let targetX = -100;
