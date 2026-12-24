@@ -1770,11 +1770,10 @@ a.decrypt-word.glow-hover {
 .contact-heading {
   margin: 12px 0 0;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(28px, 5.5vw, 56px);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: -0.04em;
-  line-height: 0.95;
+  font-size: clamp(28px, 4.5vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
   text-align: center;
   color: #f7f8fc;
 }
