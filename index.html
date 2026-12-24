@@ -243,18 +243,12 @@
             <p class="section-subtitle">Workshops, hackathons, and hands-on milestones.</p>
           </div>
 
-          <div class="certs-grid">
+          <div class="certs-grid compact-certs">
             <div class="cert-card">
-              <div>
-                <span class="cert-issuer">A. Certifications &amp; Workshops · SRM University-AP</span>
-                <div class="card-top" style="margin-top: 6px;">
-                  <h3 class="card-title">Emerging Cybersecurity Technologies</h3>
-                </div>
-                <p class="card-desc">Participated in "Advancing Threat-Aware Detection for the Future", exploring modern threat detection and security architectures.</p>
-                <div class="cert-preview-wrap">
-                  <img src="/cert-cybersecurity.jpg" alt="Emerging Cybersecurity Technologies Certificate" class="cert-preview-img" loading="lazy" />
-                </div>
+              <div class="cert-preview-wrap">
+                <img src="/cert-cybersecurity.jpg" alt="Emerging Cybersecurity Technologies" data-desc="Participated in 'Advancing Threat-Aware Detection for the Future' organised by SRM University-AP CSE." class="cert-preview-img" loading="lazy" />
               </div>
+              <h3 class="card-title">Emerging Cybersecurity</h3>
               <div class="cert-meta">
                 <span>Certificate of Participation</span>
                 <span>Oct 28, 2026</span>
@@ -262,16 +256,10 @@
             </div>
 
             <div class="cert-card">
-              <div>
-                <span class="cert-issuer">B. Hackathons &amp; Events · SRM University-AP</span>
-                <div class="card-top" style="margin-top: 6px;">
-                  <h3 class="card-title">SOCIOTHON 2026</h3>
-                </div>
-                <p class="card-desc">Collaborated in a two-day social innovation hackathon building tech-driven solutions for real-world community challenges.</p>
-                <div class="cert-preview-wrap">
-                  <img src="/cert-sociothon.jpg" alt="SOCIOTHON 2026 Certificate" class="cert-preview-img" loading="lazy" />
-                </div>
+              <div class="cert-preview-wrap">
+                <img src="/cert-sociothon.jpg" alt="SOCIOTHON 2026" data-desc="Collaborated in a two-day social innovation hackathon at SRM University-AP." class="cert-preview-img" loading="lazy" />
               </div>
+              <h3 class="card-title">SOCIOTHON 2026</h3>
               <div class="cert-meta">
                 <span>Certificate of Participation</span>
                 <span>Nov 12–13, 2026</span>
@@ -279,43 +267,34 @@
             </div>
 
             <div class="cert-card">
-              <div>
-                <span class="cert-issuer">A. Certifications &amp; Workshops · HackerRank</span>
-                <div class="card-top" style="margin-top: 6px;">
-                  <h3 class="card-title">Java (Basic)</h3>
-                </div>
-                <p class="card-desc">Passed the HackerRank skill certification test covering core Java syntax, OOP, and data structures.</p>
+              <div class="cert-preview-wrap">
+                <img src="/cert-java.jpg" alt="Java (Basic) — HackerRank" data-desc="Passed the HackerRank skill certification test covering core Java syntax, OOP, and data structures. ID: 5160D39EE0C6" class="cert-preview-img" loading="lazy" />
               </div>
+              <h3 class="card-title">Java (Basic)</h3>
               <div class="cert-meta">
-                <span>Certificate of Accomplishment · ID: 5160D39EE0C6</span>
+                <span>Certificate of Accomplishment</span>
                 <span>01 Feb, 2025</span>
               </div>
             </div>
 
             <div class="cert-card">
-              <div>
-                <span class="cert-issuer">A. Certifications &amp; Workshops · HackerRank</span>
-                <div class="card-top" style="margin-top: 6px;">
-                  <h3 class="card-title">Problem Solving (Basic)</h3>
-                </div>
-                <p class="card-desc">Passed the HackerRank skill certification test in algorithmic thinking, data structures, and problem solving.</p>
+              <div class="cert-preview-wrap">
+                <img src="/cert-problem-solving.jpg" alt="Problem Solving (Basic) — HackerRank" data-desc="Passed the HackerRank skill certification test in algorithmic thinking, data structures, and problem solving. ID: 076804340DDA" class="cert-preview-img" loading="lazy" />
               </div>
+              <h3 class="card-title">Problem Solving (Basic)</h3>
               <div class="cert-meta">
-                <span>Certificate of Accomplishment · ID: 076804340DDA</span>
+                <span>Certificate of Accomplishment</span>
                 <span>01 Feb, 2025</span>
               </div>
             </div>
 
             <div class="cert-card">
-              <div>
-                <span class="cert-issuer">A. Certifications &amp; Workshops · HackerRank</span>
-                <div class="card-top" style="margin-top: 6px;">
-                  <h3 class="card-title">Python (Basic)</h3>
-                </div>
-                <p class="card-desc">Passed the HackerRank skill certification test covering Python fundamentals, data types, and control flow.</p>
+              <div class="cert-preview-wrap">
+                <img src="/cert-python.jpg" alt="Python (Basic) — HackerRank" data-desc="Passed the HackerRank skill certification test covering Python fundamentals, data types, and control flow. ID: 622C124A9D06" class="cert-preview-img" loading="lazy" />
               </div>
+              <h3 class="card-title">Python (Basic)</h3>
               <div class="cert-meta">
-                <span>Certificate of Accomplishment · ID: 622C124A9D06</span>
+                <span>Certificate of Accomplishment</span>
                 <span>26 Jan, 2025</span>
               </div>
             </div>
@@ -346,7 +325,10 @@
     <!-- Certificate Fullscreen Lightbox -->
     <div id="cert-lightbox" class="cert-lightbox" hidden aria-modal="true" role="dialog">
       <button type="button" class="cert-lightbox-close" aria-label="Close certificate preview">✕</button>
-      <img id="cert-lightbox-img" src="" alt="Full certificate preview" />
+      <div class="cert-lightbox-inner">
+        <img id="cert-lightbox-img" src="" alt="Full certificate preview" />
+        <p id="cert-lightbox-desc" class="cert-lightbox-desc"></p>
+      </div>
     </div>
 
     <script type="module" src="/demo.ts"></script>

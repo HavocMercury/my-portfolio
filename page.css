@@ -1848,3 +1848,50 @@ a.decrypt-word.glow-hover {
   color: #facc15;
   text-decoration: underline;
 }
+
+/* Compact 1-screen certificate grid & yellow kind/date */
+.compact-certs {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.compact-certs .cert-card {
+  padding: 14px;
+  gap: 10px;
+}
+
+.compact-certs .cert-preview-wrap {
+  margin-top: 0;
+}
+
+.compact-certs .cert-preview-img {
+  max-height: 118px;
+}
+
+.compact-certs .card-title {
+  font-size: 15px;
+}
+
+.compact-certs .cert-meta {
+  color: #facc15;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  font-size: 10.5px;
+}
+
+.cert-lightbox-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: min(92vw, 960px);
+}
+
+.cert-lightbox-desc {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 14px;
+  color: rgba(240, 243, 255, 0.9);
+  text-align: center;
+}

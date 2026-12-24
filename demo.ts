@@ -1050,6 +1050,7 @@ document.querySelectorAll<HTMLButtonElement>(".hero-nav-btn").forEach((btn) => {
 (() => {
   const lightbox = document.getElementById("cert-lightbox");
   const lightboxImg = document.getElementById("cert-lightbox-img") as HTMLImageElement | null;
+  const lightboxDesc = document.getElementById("cert-lightbox-desc");
   const closeBtn = document.querySelector<HTMLButtonElement>(".cert-lightbox-close");
   if (!lightbox || !lightboxImg) return;
 
@@ -1059,6 +1060,9 @@ document.querySelectorAll<HTMLButtonElement>(".hero-nav-btn").forEach((btn) => {
       e.stopPropagation();
       lightboxImg.src = img.src;
       lightboxImg.alt = img.alt;
+      if (lightboxDesc) {
+        lightboxDesc.textContent = img.getAttribute("data-desc") || "";
+      }
       lightbox.hidden = false;
     });
   });
