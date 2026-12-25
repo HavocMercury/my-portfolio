@@ -1956,3 +1956,45 @@ a.decrypt-word.glow-hover {
 .compact-certs .cert-preview-img {
   max-height: 110px;
 }
+
+/* Minimalist PC-only Scroll Progress Timeline */
+.scroll-timeline {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.scroll-timeline.visible {
+  opacity: 1;
+}
+
+.timeline-step {
+  width: 2px;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: background-color 0.35s ease, height 0.35s ease, box-shadow 0.35s ease;
+}
+
+.timeline-step.visited {
+  background: #facc15;
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.45);
+}
+
+.timeline-step.active {
+  height: 24px;
+}
+
+@media (max-width: 860px), (pointer: coarse) {
+  .scroll-timeline {
+    display: none !important;
+  }
+}

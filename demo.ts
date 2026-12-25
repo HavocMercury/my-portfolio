@@ -1011,3 +1011,51 @@ document.querySelectorAll<HTMLButtonElement>(".hero-nav-btn").forEach((btn) => {
     if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
   });
 })();
+
+// ── Synkro Preview Image -> Live Demo Link ──
+document.querySelectorAll<HTMLImageElement>(".synkro-live-img").forEach((img) => {
+  img.addEventListener("click", (e) => {
+    const url = img.getAttribute("data-live-url");
+    if (url) {
+      e.preventDefault();
+      e.stopPropagation();
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  });
+});
+
+// ── Minimal PC Scroll Progress Timeline (appears after leaving Hero) ──
+(() => {
+  if (isMobileViewport()) return;
+  const timeline = document.getElementById("scroll-timeline");
+  const steps = Array.from(document.querySelectorAll<HTMLElement>(".timeline-step"));
+  if (!timeline || steps.length === 0 || sections.length === 0) return;
+
+  const updateTimeline = () => {
+    const scrollY = window.scrollY || window.pageYOffset;
+    const heroH = heroSection ? heroSection.offsetHeight : window.innerHeight;
+    if (scrollY > heroH * 0.45) {
+      timeline.classList.add("visible");
+    } else {
+      timeline.classList.remove("visible");
+    }
+
+    let activeIdx = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < sections.length; i++) {
+      const dist = Math.abs(sections[i].offsetTop - scrollY);
+      if (dist < bestDist) {
+        bestDist = dist;
+        activeIdx = i;
+      }
+    }
+
+    steps.forEach((step, idx) => {
+      step.classList.toggle("visited", idx <= activeIdx);
+      step.classList.toggle("active", idx === activeIdx);
+    });
+  };
+
+  window.addEventListener("scroll", updateTimeline, { passive: true });
+  updateTimeline();
+})();
