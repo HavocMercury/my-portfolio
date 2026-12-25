@@ -1083,6 +1083,7 @@ document.querySelectorAll<HTMLImageElement>(".synkro-live-img").forEach((img) =>
       requestAnimationFrame(tick);
     } else {
       loader.classList.add("is-done");
+      document.querySelector(".portfolio-hero")?.classList.add("is-ready");
       setTimeout(() => loader.remove(), 850);
     }
   };
