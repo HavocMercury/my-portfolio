@@ -1093,7 +1093,7 @@ document.querySelectorAll<HTMLImageElement>(".synkro-live-img").forEach((img) =>
     const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     const val = Math.round(eased * 100);
     bar.style.width = `${eased * 100}%`;
-    pct.textContent = `${String(val).padStart(2, "0")}%`;
+    pct.textContent = `${String(val).padStart(3, "0")}%`;
 
     if (t < 1) {
       requestAnimationFrame(tick);
