@@ -108,7 +108,8 @@ mountTweakPanel(engine, butterflies.defaults, butterflyControls(), { storageKey 
 // Lock Global Hue Shift to 32 & apply exact butterfly tweaks
 syncGlobalHue(32);
 
-engine.set("density", 1.45);
+const isMobilePerf = window.innerWidth <= 860 || window.matchMedia("(pointer: coarse)").matches;
+engine.set("density", isMobilePerf ? 0.9 : 1.45);
 engine.set("speed", 1.9);
 engine.set("size", 1.15);
 engine.set("depth", 0.29);
