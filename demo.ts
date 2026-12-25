@@ -1075,6 +1075,9 @@ document.querySelectorAll<HTMLImageElement>(".synkro-live-img").forEach((img) =>
   document.documentElement.style.overflow = "hidden";
   document.body.style.overflow = "hidden";
   const blockInput = (e: Event) => {
+    if (e instanceof KeyboardEvent && (e.key === "F11" || e.key === "Escape")) {
+      return;
+    }
     e.preventDefault();
     e.stopImmediatePropagation();
   };
