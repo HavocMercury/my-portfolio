@@ -1491,6 +1491,7 @@ a.decrypt-word.glow-hover {
   .hands-canvas,
   .hero-nav,
   .cursor-ring,
+  .cursor-dot,
   .cursor-trail-dot {
     display: none !important;
   }

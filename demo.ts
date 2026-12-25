@@ -117,29 +117,33 @@ engine.set("trail", 1.8);
 engine.set("trailFade", 0.58);
 
 // ── Cursor follower ring with inertial lag and directional offset ──
+const isMobileDevice =
+  window.innerWidth <= 860 ||
+  window.matchMedia("(pointer: coarse)").matches ||
+  "ontouchstart" in window;
+
 const ring = document.querySelector<HTMLElement>(".cursor-ring");
-if (ring && (window.innerWidth <= 860 || window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window)) {
-  ring.remove();
-}
+if (isMobileDevice) {
+  ring?.remove();
+} else {
+  // Create 5 minimal luminescent trailing dots (desktop only)
+  const TRAIL_COUNT = 5;
+  const trailDots: HTMLElement[] = [];
+  const trailPositions: { x: number; y: number }[] = [];
 
-// Create 5 minimal luminescent trailing dots
-const TRAIL_COUNT = 5;
-const trailDots: HTMLElement[] = [];
-const trailPositions: { x: number; y: number }[] = [];
+  for (let i = 0; i < TRAIL_COUNT; i++) {
+    const dot = document.createElement("div");
+    dot.className = "cursor-dot";
+    // Subtle decrease in size down the trail
+    const size = Math.max(4, Math.round(10 - i * 1.4));
+    dot.style.width = `${size}px`;
+    dot.style.height = `${size}px`;
+    document.body.appendChild(dot);
+    trailDots.push(dot);
+    trailPositions.push({ x: -100, y: -100 });
+  }
 
-for (let i = 0; i < TRAIL_COUNT; i++) {
-  const dot = document.createElement("div");
-  dot.className = "cursor-dot";
-  // Subtle decrease in size down the trail
-  const size = Math.max(4, Math.round(10 - i * 1.4));
-  dot.style.width = `${size}px`;
-  dot.style.height = `${size}px`;
-  document.body.appendChild(dot);
-  trailDots.push(dot);
-  trailPositions.push({ x: -100, y: -100 });
-}
-
-if (ring) {
+  if (ring) {
   let targetX = -100;
   let targetY = -100;
   let ringX = -100;
@@ -218,6 +222,7 @@ if (ring) {
     requestAnimationFrame(animateFollowers);
   };
   requestAnimationFrame(animateFollowers);
+  }
 }
 
 // ── 24/7 Looping Music (Feels.wav) Toggle Control ──
