@@ -108,12 +108,12 @@ mountTweakPanel(engine, butterflies.defaults, butterflyControls(), { storageKey 
 // Lock Global Hue Shift to 32 & apply exact butterfly tweaks
 syncGlobalHue(32);
 
-engine.set("density", 1.45);
+engine.set("density", isMobileDevice ? 0.55 : 1.45);
 engine.set("speed", 1.9);
 engine.set("size", 1.15);
 engine.set("depth", 0.29);
 engine.set("shimmer", 0.35);
-engine.set("trail", 1.8);
+engine.set("trail", isMobileDevice ? 0.6 : 1.8);
 engine.set("trailFade", 0.58);
 
 // ── Cursor follower ring with inertial lag and directional offset ──
