@@ -824,8 +824,8 @@ if (handsCanvas && !isMobileViewport()) {
     );
 
     const asciiRamp = " .:-=+*#%@";
-    const entryStart = performance.now();
-    const ENTRY_DURATION = 2300; // ms slide-in
+    const entryStart = performance.now() + 3200;
+    const ENTRY_DURATION = 2300; // ms slide-in (starts right as the 3.2s intro loader finishes)
 
     const isLowPower = (navigator.hardwareConcurrency || 4) <= 4 || window.innerWidth < 768;
     const dotStep = isLowPower ? 2 : 1;
@@ -1058,4 +1058,33 @@ document.querySelectorAll<HTMLImageElement>(".synkro-live-img").forEach((img) =>
 
   window.addEventListener("scroll", updateTimeline, { passive: true });
   updateTimeline();
+})();
+
+// ── Minimalistic ~3.2s Intro Loader ──
+(() => {
+  const loader = document.getElementById("intro-loader");
+  const bar = document.getElementById("loader-bar");
+  const pct = document.getElementById("loader-pct");
+  if (!loader || !bar || !pct) return;
+
+  const DURATION = 3200;
+  const start = performance.now();
+
+  const tick = (now: number) => {
+    const t = Math.min(1, (now - start) / DURATION);
+    // Smooth ease-in-out cubic
+    const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const val = Math.round(eased * 100);
+    bar.style.width = `${eased * 100}%`;
+    pct.textContent = `${String(val).padStart(2, "0")}%`;
+
+    if (t < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      loader.classList.add("is-done");
+      setTimeout(() => loader.remove(), 850);
+    }
+  };
+
+  requestAnimationFrame(tick);
 })();
