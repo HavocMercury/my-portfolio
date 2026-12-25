@@ -118,6 +118,9 @@ engine.set("trailFade", 0.58);
 
 // ── Cursor follower ring with inertial lag and directional offset ──
 const ring = document.querySelector<HTMLElement>(".cursor-ring");
+if (ring && (window.innerWidth <= 860 || window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window)) {
+  ring.remove();
+}
 
 // Create 5 minimal luminescent trailing dots
 const TRAIL_COUNT = 5;
