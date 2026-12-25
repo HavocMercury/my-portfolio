@@ -1405,6 +1405,8 @@ a.decrypt-word.glow-hover {
 
 /* Smooth enter/exit transitions on section headers & card contents (keeps glass cards' backdrop-filter always active) */
 .section-projects .section-header,
+.section-stack .section-header,
+.section-stack .stack-row,
 .section-certifications .section-header,
 .section-projects .project-card > *,
 .section-certifications .cert-card > * {
@@ -1416,6 +1418,8 @@ a.decrypt-word.glow-hover {
 }
 
 .section-projects.is-visible .section-header,
+.section-stack.is-visible .section-header,
+.section-stack.is-visible .stack-row,
 .section-certifications.is-visible .section-header,
 .section-projects.is-visible .project-card > *,
 .section-certifications.is-visible .cert-card > * {

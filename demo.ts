@@ -301,7 +301,10 @@ const sections = [
   contactSection,
 ].filter((s): s is HTMLElement => Boolean(s));
 
-const isMobileViewport = () => window.innerWidth <= 860 || window.matchMedia("(pointer: coarse)").matches;
+const isMobileViewport = () =>
+  window.innerWidth <= 860 ||
+  window.matchMedia("(pointer: coarse)").matches ||
+  "ontouchstart" in window;
 
 if (sections.length > 1 && aboutSection && !isMobileViewport()) {
   let isNavigating = false;
@@ -1020,10 +1023,11 @@ document.querySelectorAll<HTMLButtonElement>(".hero-nav-btn").forEach((btn) => {
   );
 })();
 
-// ── Enter/Exit Transitions for Projects & Certifications ──
+// ── Enter/Exit Transitions for Projects, Stack & Certifications ──
 (() => {
   const animatedSections = [
     document.querySelector<HTMLElement>("#projects"),
+    document.querySelector<HTMLElement>("#stack"),
     document.querySelector<HTMLElement>("#certifications"),
   ].filter((el): el is HTMLElement => Boolean(el));
 
@@ -1033,12 +1037,12 @@ document.querySelectorAll<HTMLButtonElement>(".hero-nav-btn").forEach((btn) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
-          } else {
+          } else if (!isMobileViewport()) {
             entry.target.classList.remove("is-visible");
           }
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0.2 }
     );
     for (const sec of animatedSections) {
       io.observe(sec);
