@@ -1550,6 +1550,11 @@ a.decrypt-word.glow-hover {
     padding: 0;
   }
 
+  .about-left {
+    width: 100%;
+    text-align: left;
+  }
+
   .section-header {
     text-align: center;
   }
