@@ -1071,6 +1071,19 @@ document.querySelectorAll<HTMLImageElement>(".synkro-live-img").forEach((img) =>
   const DURATION = 3200;
   const start = performance.now();
 
+  // Lock all scrolling, clicking & navigation while intro loader is active
+  document.documentElement.style.overflow = "hidden";
+  document.body.style.overflow = "hidden";
+  const blockInput = (e: Event) => {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  };
+  window.addEventListener("wheel", blockInput, { passive: false, capture: true });
+  window.addEventListener("touchmove", blockInput, { passive: false, capture: true });
+  window.addEventListener("keydown", blockInput, { capture: true });
+  window.addEventListener("click", blockInput, { capture: true });
+  window.addEventListener("pointerdown", blockInput, { capture: true });
+
   const tick = (now: number) => {
     const t = Math.min(1, (now - start) / DURATION);
     // Smooth ease-in-out cubic
@@ -1084,7 +1097,17 @@ document.querySelectorAll<HTMLImageElement>(".synkro-live-img").forEach((img) =>
     } else {
       loader.classList.add("is-done");
       document.querySelector(".portfolio-hero")?.classList.add("is-ready");
-      setTimeout(() => loader.remove(), 850);
+      setTimeout(() => {
+        loader.remove();
+        window.removeEventListener("wheel", blockInput, { capture: true });
+        window.removeEventListener("touchmove", blockInput, { capture: true });
+        window.removeEventListener("keydown", blockInput, { capture: true });
+        window.removeEventListener("click", blockInput, { capture: true });
+        window.removeEventListener("pointerdown", blockInput, { capture: true });
+        document.documentElement.style.overflow = "";
+        document.body.style.overflow = "";
+        window.scrollTo(0, 0);
+      }, 850);
     }
   };
 
