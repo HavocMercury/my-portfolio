@@ -433,7 +433,7 @@ if (sections.length > 1 && aboutSection && !isMobileViewport()) {
   let hasTriggeredDecryption = false;
 
   const triggerWordDecryption = () => {
-    const DURATION = 1900; // Total decryption duration
+    const DURATION = 1050; // Snappy decryption duration
     const startTime = performance.now();
     let lastScrambleTime = 0;
     const SCRAMBLE_INTERVAL = 33; // ~30fps DOM text updates to keep frame rate silky smooth without lag
