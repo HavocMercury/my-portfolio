@@ -1296,7 +1296,7 @@ a.decrypt-word.glow-hover {
   flex-shrink: 0;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 860px), (pointer: coarse) {
   .bento-projects {
     grid-template-columns: 1fr;
   }
@@ -1480,7 +1480,7 @@ a.decrypt-word.glow-hover {
 }
 
 /* Mobile responsiveness: allow stacked sections to grow naturally without clipping */
-@media (max-width: 860px) {
+@media (max-width: 860px), (pointer: coarse) {
   html,
   body {
     scroll-snap-type: none !important;
@@ -1827,7 +1827,7 @@ a.decrypt-word.glow-hover {
   color: rgba(226, 232, 248, 0.55);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 860px), (pointer: coarse) {
   .playground-strip {
     grid-template-columns: 1fr;
   }

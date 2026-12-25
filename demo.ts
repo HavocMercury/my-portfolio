@@ -944,7 +944,10 @@ document.querySelectorAll<HTMLButtonElement>(".hero-nav-btn").forEach((btn) => {
 
 // ── Multi-Dot Cursor Trail (9 staggered dots following cursor, desktop only) ──
 (() => {
-  if (isMobileViewport()) return;
+  if (isMobileViewport()) {
+    document.querySelector(".cursor-ring")?.remove();
+    return;
+  }
   const DOT_COUNT = 9;
   const dots: { el: HTMLDivElement; x: number; y: number }[] = [];
   let targetX = -100;
