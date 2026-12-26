@@ -117,16 +117,25 @@ engine.set("shimmer", 0.35);
 engine.set("trail", 1.8);
 engine.set("trailFade", 0.58);
 
-// Keep butterfly trail visibility consistent when entering/exiting fullscreen on PC
-document.addEventListener("fullscreenchange", () => {
-  if (document.fullscreenElement) {
-    engine.set("trail", 5.0);
-    engine.set("trailFade", 0.10);
+// Keep butterfly density & trail visibility consistent in both F11 and API fullscreen on PC
+const syncFullscreenTrails = () => {
+  if (isMobilePerf) return;
+  const isFs =
+    Boolean(document.fullscreenElement) ||
+    (window.innerHeight >= screen.height - 4 && window.innerWidth >= screen.width - 4);
+  if (isFs) {
+    engine.set("density", 2.0);
+    engine.set("trail", 3.2);
+    engine.set("trailFade", 0.36);
   } else {
+    engine.set("density", 1.45);
     engine.set("trail", 1.8);
     engine.set("trailFade", 0.58);
   }
-});
+};
+document.addEventListener("fullscreenchange", syncFullscreenTrails);
+window.addEventListener("resize", syncFullscreenTrails, { passive: true });
+syncFullscreenTrails();
 
 // ── Cursor follower ring with inertial lag and directional offset ──
 const isMobileDevice =
