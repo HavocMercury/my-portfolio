@@ -52,7 +52,7 @@ npm run dev
 
 Some visual/background implementation in this portfolio is adapted from an existing open-source project.
 
-Original creator and repository: **[ADD ORIGINAL SOURCE HERE]**
+Original creator and repository: https://github.com/DesignerStephen1/ascii-animals
 
 See the original project's licence and attribution requirements for details.
 
