@@ -1961,8 +1961,8 @@ a.decrypt-word.glow-hover {
 }
 
 .compact-certs {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 14px;
 }
 
 .compact-certs .cert-card {
