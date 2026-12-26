@@ -1116,3 +1116,25 @@ document.querySelectorAll<HTMLImageElement>(".synkro-live-img").forEach((img) =>
 
   requestAnimationFrame(tick);
 })();
+
+// ── Subtle 3D Tilt on Hover for Project & Certification Cards (desktop only) ──
+(() => {
+  if (isMobileViewport()) return;
+  const cards = document.querySelectorAll<HTMLElement>(".project-card, .cert-card");
+  const MAX_TILT = 4.5; // degrees
+
+  cards.forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 .. 0.5
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      const rotateY = nx * MAX_TILT * 2;
+      const rotateX = -ny * MAX_TILT * 2;
+      card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-5px)`;
+    });
+
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "";
+    });
+  });
+})();
