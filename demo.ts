@@ -120,8 +120,8 @@ engine.set("trailFade", 0.58);
 // Keep butterfly trail visibility consistent when entering/exiting fullscreen on PC
 document.addEventListener("fullscreenchange", () => {
   if (document.fullscreenElement) {
-    engine.set("trail", 4.5);
-    engine.set("trailFade", 0.20);
+    engine.set("trail", 5.0);
+    engine.set("trailFade", 0.10);
   } else {
     engine.set("trail", 1.8);
     engine.set("trailFade", 0.58);
