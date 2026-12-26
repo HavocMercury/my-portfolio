@@ -1077,7 +1077,19 @@ document.querySelectorAll<HTMLImageElement>(".synkro-live-img").forEach((img) =>
     });
   };
 
-  window.addEventListener("scroll", updateTimeline, { passive: true });
+  let timelineRaf = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (timelineRaf) return;
+      timelineRaf = true;
+      requestAnimationFrame(() => {
+        timelineRaf = false;
+        updateTimeline();
+      });
+    },
+    { passive: true }
+  );
   updateTimeline();
 })();
 
@@ -1144,8 +1156,12 @@ document.querySelectorAll<HTMLImageElement>(".synkro-live-img").forEach((img) =>
   const MAX_TILT = 4.5; // degrees
 
   cards.forEach((card) => {
+    let rect: DOMRect | null = null;
+    card.addEventListener("pointerenter", () => {
+      rect = card.getBoundingClientRect();
+    });
     card.addEventListener("pointermove", (e) => {
-      const rect = card.getBoundingClientRect();
+      if (!rect) rect = card.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 .. 0.5
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
       const rotateY = nx * MAX_TILT * 2;
@@ -1154,6 +1170,7 @@ document.querySelectorAll<HTMLImageElement>(".synkro-live-img").forEach((img) =>
     });
 
     card.addEventListener("pointerleave", () => {
+      rect = null;
       card.style.transform = "";
     });
   });
