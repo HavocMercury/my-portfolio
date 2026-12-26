@@ -2099,3 +2099,19 @@ a.decrypt-word.glow-hover {
   background-color: var(--theme-selection-bg, rgba(122, 162, 255, 0.35));
   color: var(--theme-selection-text, #ffffff);
 }
+
+@media (max-width: 860px), (pointer: coarse) {
+  .compact-certs {
+    grid-template-columns: 1fr !important;
+    gap: 18px;
+  }
+
+  .compact-certs .cert-card {
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .compact-certs .cert-preview-img {
+    max-height: 220px;
+  }
+}
