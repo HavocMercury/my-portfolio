@@ -541,6 +541,7 @@ a.decrypt-word.glow-hover {
   display: block;
   pointer-events: none;
   z-index: 1;
+  transform: translateZ(0);
 }
 
 .portfolio-hero {
